@@ -94,7 +94,36 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 
   <div class="chart-container">
     <h3>📊 Stargazer account quality (sample: 200)</h3>
-    <canvas id="qualityChart" height="220"></canvas>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+      <div style="flex:1;min-width:200px">
+        <div style="text-align:center;margin-bottom:8px;color:#f85149;font-size:1.3rem;font-weight:700">27.5%</div>
+        <div style="background:#21262d;border-radius:4px;height:20px;overflow:hidden">
+          <div style="width:27.5%;height:100%;background:#d29922;border-radius:4px"></div>
+        </div>
+        <div style="color:#8b949e;font-size:0.85rem;margin-top:4px">0 followers</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div style="text-align:center;margin-bottom:8px;color:#d29922;font-size:1.3rem;font-weight:700">12.5%</div>
+        <div style="background:#21262d;border-radius:4px;height:20px;overflow:hidden">
+          <div style="width:12.5%;height:100%;background:#d29922;border-radius:4px"></div>
+        </div>
+        <div style="color:#8b949e;font-size:0.85rem;margin-top:4px">0 public repos</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div style="text-align:center;margin-bottom:8px;color:#f85149;font-size:1.3rem;font-weight:700">8.5%</div>
+        <div style="background:#21262d;border-radius:4px;height:20px;overflow:hidden">
+          <div style="width:8.5%;height:100%;background:#f85149;border-radius:4px"></div>
+        </div>
+        <div style="color:#8b949e;font-size:0.85rem;margin-top:4px">Fully empty (0/0/0)</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div style="text-align:center;margin-bottom:8px;color:#f85149;font-size:1.3rem;font-weight:700">17.5%</div>
+        <div style="background:#21262d;border-radius:4px;height:20px;overflow:hidden">
+          <div style="width:17.5%;height:100%;background:#f85149;border-radius:4px"></div>
+        </div>
+        <div style="color:#8b949e;font-size:0.85rem;margin-top:4px">Low-quality (≤1 repo, ≤2 followers)</div>
+      </div>
+    </div>
   </div>
 
   <div class="flags">
@@ -165,30 +194,6 @@ new Chart(document.getElementById('starChart'), {
     scales: {
       x: { ticks: { color: '#8b949e', maxRotation: 45 }, grid: { color: '#21262d' } },
       y: { ticks: { color: '#8b949e' }, grid: { color: '#21262d' }, beginAtZero: true }
-    }
-  }
-});
-
-new Chart(document.getElementById('qualityChart'), {
-  type: 'bar',
-  data: {
-    labels: ['0 followers', '0 public repos', 'Fully empty (0/0/0)', 'Low-quality overall'],
-    datasets: [{
-      label: '% of sample',
-      data: [27.5, 12.5, 8.5, 17.5],
-      backgroundColor: ['#d29922', '#d29922', '#f85149', '#f85149'],
-      borderRadius: 3,
-    }]
-  },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    plugins: {
-      legend: { display: false },
-    },
-    scales: {
-      x: { ticks: { color: '#8b949e', callback: v => v + '%' }, grid: { color: '#21262d' }, max: 35 },
-      y: { ticks: { color: '#e6edf3' }, grid: { color: '#21262d' } }
     }
   }
 });
